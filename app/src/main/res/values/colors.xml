@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- لازم يفضل مطابق لـ BgDeep في ui/theme/Color.kt -->
+    <color name="bg_deep">#0B1D1A</color>
+</resources>

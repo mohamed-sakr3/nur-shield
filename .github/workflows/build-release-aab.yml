@@ -1,0 +1,53 @@
+name: Build Signed Release AAB
+
+# بيشتغل بس لما تعمل tag بيبدأ بـ v (زي v1.0.0) — يعني إصدار رسمي جاهز للرفع
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch: {}
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      # بيرجّع ملف الـ keystore من الـ Secret (متخزن كـ base64) لملف حقيقي
+      # قبل الـ build — التفاصيل الكاملة في GITHUB_ACTIONS_GUIDE.md
+      - name: Decode signing keystore
+        run: echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 --decode > release.keystore
+
+      - name: Build signed release AAB
+        env:
+          RELEASE_STORE_FILE: ../release.keystore
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: gradle bundleRelease --no-daemon
+
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: nur-shield-release-aab
+          path: app/build/outputs/bundle/release/app-release.aab
+
+      # بنمسح ملف الـ keystore من الـ runner بعد الـ build مباشرة، احتياط أمان إضافي
+      - name: Clean up keystore file
+        if: always()
+        run: rm -f release.keystore

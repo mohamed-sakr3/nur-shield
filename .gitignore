@@ -1,0 +1,17 @@
+# بيانات حساسة — متترفعش خالص على GitHub
+local.properties
+*.keystore
+*.jks
+keystore_base64.txt
+
+# مخرجات البناء
+/build/
+/app/build/
+*.apk
+*.aab
+
+# ملفات Android Studio المحلية
+.gradle/
+.idea/
+*.iml
+.DS_Store

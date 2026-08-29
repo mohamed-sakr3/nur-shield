@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- حلقة النور -->
+    <path
+        android:pathData="M54,24 A30,30 0 1 1 53.9,24"
+        android:strokeColor="#D9A857"
+        android:strokeWidth="6"
+        android:fillColor="#00000000" />
+    <!-- درع بسيط في النص -->
+    <path
+        android:pathData="M54,40 L68,46 L68,58 C68,68 61,75 54,78 C47,75 40,68 40,58 L40,46 Z"
+        android:fillColor="#F0CE8B" />
+</vector>
